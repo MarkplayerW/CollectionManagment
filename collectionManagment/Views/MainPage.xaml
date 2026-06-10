@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="collectionManagment.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kolekcje">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="16">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                <Label
+                    Grid.Column="0"
+                    Text="System zarządzania kolekcjonerstwem"
+                    Style="{StaticResource PageTitle}" />
+                <Button
+                    Grid.Column="1"
+                    Text="+ Kolekcja"
+                    Clicked="OnAddCollectionClicked" />
+            </Grid>
+
+            <Label Text="Twoje kolekcje" Style="{StaticResource SectionTitle}" />
+
+            <CollectionView x:Name="CollectionsView" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CollectionCardStyle}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <Label
+                                    Grid.Column="0"
+                                    Text="{Binding Name}"
+                                    FontSize="19"
+                                    FontAttributes="Bold"
+                                    VerticalOptions="Center" />
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Otwórz"
+                                    CommandParameter="{Binding Id}"
+                                    Clicked="OnOpenCollectionClicked" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label
+                x:Name="EmptyLabel"
+                Text="Nie masz jeszcze żadnej kolekcji. Dodaj pierwszą przyciskiem u góry."
+                HorizontalTextAlignment="Center"
+                Style="{StaticResource MutedText}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

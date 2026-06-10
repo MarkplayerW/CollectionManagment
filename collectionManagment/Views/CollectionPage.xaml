@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="collectionManagment.Views.CollectionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kolekcja">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="16">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label
+                    x:Name="CollectionNameLabel"
+                    Grid.Column="0"
+                    Style="{StaticResource PageTitle}" />
+                <Button
+                    Grid.Column="1"
+                    Text="+ Element"
+                    Clicked="OnAddItemClicked" />
+            </Grid>
+
+            <Label Text="Elementy kolekcji" Style="{StaticResource SectionTitle}" />
+
+            <CollectionView x:Name="ItemsView" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CollectionCardStyle}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <Label
+                                    Grid.Column="0"
+                                    Text="{Binding Name}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    VerticalOptions="Center" />
+                                <HorizontalStackLayout Grid.Column="1" Spacing="8">
+                                    <Button
+                                        Text="Edytuj"
+                                        Style="{StaticResource SecondaryButton}"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnEditItemClicked" />
+                                    <Button
+                                        Text="Usuń"
+                                        Style="{StaticResource DangerButton}"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDeleteItemClicked" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label
+                x:Name="EmptyLabel"
+                Text="W tej kolekcji nie ma jeszcze elementów."
+                HorizontalTextAlignment="Center"
+                Style="{StaticResource MutedText}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
