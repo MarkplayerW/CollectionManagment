@@ -48,6 +48,18 @@ namespace collectionManagment.Services
             return collection;
         }
 
+        public void DeleteCollection(string id)
+        {
+            var collection = GetCollection(id);
+            if (collection is null)
+            {
+                return;
+            }
+
+            collections.Remove(collection);
+            Save();
+        }
+
         public void AddItem(string collectionId, string name)
         {
             var collection = GetCollection(collectionId);

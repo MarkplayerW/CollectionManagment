@@ -37,6 +37,29 @@ namespace collectionManagment.Views
             await Shell.Current.GoToAsync($"{nameof(CollectionPage)}?collectionId={Uri.EscapeDataString(collectionId)}");
         }
 
+        private async void OnDeleteCollectionClicked(object? sender, EventArgs e)
+        {
+            if (sender is not Button button || button.CommandParameter is not string collectionId)
+            {
+                return;
+            }
+
+            var collection = storage.GetCollection(collectionId);
+            if (collection is null)
+            {
+                return;
+            }
+
+            var confirmed = await DisplayAlertAsync("Usuwanie", $"Usunąć kolekcję \"{collection.Name}\"?", "Tak", "Nie");
+            if (!confirmed)
+            {
+                return;
+            }
+
+            storage.DeleteCollection(collectionId);
+            RefreshCollections();
+        }
+
         private void RefreshCollections()
         {
             var collections = storage.GetCollections();

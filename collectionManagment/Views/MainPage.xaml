@@ -31,11 +31,17 @@
                                     FontSize="19"
                                     FontAttributes="Bold"
                                     VerticalOptions="Center" />
-                                <Button
-                                    Grid.Column="1"
-                                    Text="Otwórz"
-                                    CommandParameter="{Binding Id}"
-                                    Clicked="OnOpenCollectionClicked" />
+                                <HorizontalStackLayout Grid.Column="1" Spacing="8">
+                                    <Button
+                                        Text="Otwórz"
+                                        CommandParameter="{Binding Id}"
+                                        Clicked="OnOpenCollectionClicked" />
+                                    <Button
+                                        Text="Usuń"
+                                        Style="{StaticResource DangerButton}"
+                                        CommandParameter="{Binding Id}"
+                                        Clicked="OnDeleteCollectionClicked" />
+                                </HorizontalStackLayout>
                             </Grid>
                         </Border>
                     </DataTemplate>
